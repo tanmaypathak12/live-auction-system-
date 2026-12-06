@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Online Auction System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand">Live Auction</div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" onclick="showSection('home')">Home</a>
+      <a href="#auctions" onclick="showSection('auctions')">Auctions</a>
+      <a href="#dashboard" onclick="showSection('dashboard')">Dashboard</a>
+      <a href="#create" onclick="showSection('create')">Create Auction</a>
+      <a href="#login" id="authNavLink" onclick="handleAuthNav()">Login</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="homeSection" class="hero-card">
+      <h1>Live Online Auction System</h1>
+      <p>Bid on premium products in real-time.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showSection('auctions')">Get Started</button>
+        <button class="btn-secondary" onclick="showSection('create')">Create Auction</button>
+      </div>
+      <div class="user-banner" id="userBanner">Not logged in — browse live auctions or log in to place bids.</div>
+    </section>
+
+    <section id="auctionsSection" class="section-block">
+      <div class="section-header">
+        <h2>Live Auctions</h2>
+        <span class="badge-live">● Real-Time Bidding Active</span>
+      </div>
+      <div class="auction-grid" id="auctionGrid"></div>
+    </section>
+
+    <section id="createSection" class="form-card hidden">
+      <h2>Create Auction</h2>
+      <form id="createAuctionForm" onsubmit="createAuction(event)">
+        <label for="itemTitle">Title</label>
+        <input type="text" id="itemTitle" placeholder="e.g. MacBook Air M2" required />
+
+        <label for="itemDesc">Description</label>
+        <textarea id="itemDesc" rows="3" placeholder="Condition, specifications, accessories..." required></textarea>
+
+        <label for="itemPrice">Starting Price (₹)</label>
+        <input type="number" id="itemPrice" min="1" step="0.5" placeholder="50000" required />
+
+        <label for="itemEndTime">End Time</label>
+        <input type="datetime-local" id="itemEndTime" required />
+
+        <button type="submit" class="btn-dark full-width">Create Auction</button>
+      </form>
+    </section>
+
+    <section id="dashboardSection" class="section-block hidden">
+      <h2>My Dashboard</h2>
+      <p class="subtext">Active listings and bids placed in this session.</p>
+      <div id="dashboardContent" class="dashboard-box"></div>
+    </section>
+
+    <section id="loginSection" class="auth-wrapper hidden">
+      <div class="form-card">
+        <h2>User Login</h2>
+        <form onsubmit="loginUser(event)">
+          <label for="loginEmail">Email:</label>
+          <input type="email" id="loginEmail" placeholder="tanmay.pathak@example.com" required />
+
+          <label for="loginPassword">Password:</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required />
+
+          <button type="submit" class="btn-light">Login</button>
+        </form>
+      </div>
+
+      <div class="form-card">
+        <h2>User Registration</h2>
+        <form onsubmit="registerUser(event)">
+          <label for="regName">Name:</label>
+          <input type="text" id="regName" placeholder="Tanmay Pathak" required />
+
+          <label for="regEmail">Email:</label>
+          <input type="email" id="regEmail" placeholder="tanmay.pathak@example.com" required />
+
+          <label for="regPassword">Password:</label>
+          <input type="password" id="regPassword" placeholder="••••••••" required />
+
+          <button type="submit" class="btn-light">Register</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Live Online Auction System | Developed by Tanmay Pathak (24SCSE1011477)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
